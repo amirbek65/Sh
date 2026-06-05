@@ -1,0 +1,560 @@
+/* --- Переменные и Сброс стилей --- */
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 40%, #f99fbf 70%, #f7cad0 100%);
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: rgba(244, 63, 94, 0.12);
+    --primary-color: #ff4d6d;
+    --primary-hover: #ff758f;
+    --text-dark: #4a0e17;
+    --text-light: #ffffff;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-dark);
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* --- Прелоадер --- */
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffe3ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loader.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.heart-loader {
+    animation: heartBeat 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.heart-shape {
+    background-color: var(--primary-color);
+    display: inline-block;
+    height: 30px;
+    margin: 0 10px;
+    position: relative;
+    top: 0;
+    transform: rotate(-45deg);
+    width: 30px;
+}
+
+.heart-shape:before,
+.heart-shape:after {
+    content: "";
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    height: 30px;
+    position: absolute;
+    width: 30px;
+}
+
+.heart-shape:before {
+    top: -15px;
+    left: 0;
+}
+
+.heart-shape:after {
+    left: 15px;
+    top: 0;
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: scale(0.95);
+    }
+    5% {
+        transform: scale(1.1);
+    }
+    39% {
+        transform: scale(0.85);
+    }
+    45% {
+        transform: scale(1.05);
+    }
+    60% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(0.9);
+    }
+}
+
+
+/* --- Декорации заднего фона --- */
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.01) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgba(255, 77, 109, 0.35);
+    pointer-events: none;
+    animation: floatUp 6s linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(105vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* --- Верхний Хедер --- */
+
+.top-bar {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 100;
+}
+
+.lang-switcher,
+.music-toggle {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 4px;
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 4px 15px var(--glass-shadow);
+}
+
+.music-toggle {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: var(--transition-smooth);
+}
+
+.music-toggle:hover {
+    background: rgba(255, 255, 255, 0.75);
+    transform: scale(1.05);
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    transition: var(--transition-smooth);
+}
+
+.lang-btn.active {
+    background: var(--primary-color);
+    color: var(--text-light);
+}
+
+
+/* --- Центрирующий Контейнер (Flexbox) --- */
+
+.main-wrapper {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 40px 20px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* --- Элементы Стекла --- */
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    box-shadow: 0 20px 50px var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.card {
+    padding: 45px 30px;
+    text-align: center;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    animation: cardEntrance 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.heart-icon-wrapper {
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    animation: pulsingHeart 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes pulsingHeart {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 12px rgba(255, 77, 109, 0.5));
+    }
+}
+
+.title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+
+/* --- Интерактивная зона беготни кнопок --- */
+
+.btn-zone {
+    width: 100%;
+    min-height: 140px;
+    position: relative;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-group-stable {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* --- Кнопки базовые --- */
+
+.btn {
+    padding: 14px 32px;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    outline: none;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-yes {
+    background: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+    z-index: 10;
+}
+
+.btn-yes:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 10px 28px rgba(255, 77, 109, 0.45);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.9);
+    color: #444;
+    z-index: 5;
+    transition: left 0.25s cubic-bezier(0.19, 1, 0.22, 1), top 0.25s cubic-bezier(0.19, 1, 0.22, 1), transform 0.15s, opacity 0.3s;
+}
+
+
+/* --- Экран Успеха --- */
+
+.success-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.title-success {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    color: #c9184a;
+}
+
+.details-list {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 24px;
+    padding: 22px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.detail-item .icon {
+    font-size: 1.3rem;
+}
+
+.note {
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    color: #a01a34;
+}
+
+.btn-telegram {
+    background: linear-gradient(135deg, #29b6f6, #0288d1);
+    color: var(--text-light);
+    width: 100%;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(2, 136, 209, 0.3);
+    font-size: 1rem;
+    padding: 16px;
+}
+
+.btn-telegram:hover {
+    box-shadow: 0 10px 26px rgba(2, 136, 209, 0.45);
+    transform: translateY(-1px);
+}
+
+
+/* --- Модальные Окна --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(74, 14, 23, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal {
+    max-width: 320px;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    animation: cardEntrance 0.4s ease-out;
+}
+
+.modal p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.modal .btn-yes {
+    padding: 10px 30px;
+    font-size: 0.95rem;
+}
+
+
+/* --- Эффекты Конфетти --- */
+
+.confetti {
+    position: absolute;
+    pointer-events: none;
+    animation: confettiFall 4s linear forwards;
+    z-index: 15;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.success-glow-active {
+    animation: flashGlow 1.5s ease-out;
+}
+
+@keyframes flashGlow {
+    0% {
+        background: #fff;
+        filter: brightness(1.4);
+    }
+    100% {
+        background: var(--bg-gradient);
+    }
+}
+
+
+/* --- Адаптивность под Мобильные экраны --- */
+
+@media (max-width: 600px) {
+    .top-bar {
+        padding: 0 20px;
+        top: 15px;
+    }
+    .lang-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    .music-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+    .main-wrapper {
+        padding-top: 85px;
+    }
+    .card {
+        padding: 35px 20px;
+        border-radius: 28px;
+    }
+    .title {
+        font-size: 1.55rem;
+        margin-bottom: 25px;
+    }
+    .btn-zone {
+        min-height: 180px;
+    }
+    .btn {
+        padding: 12px 22px;
+        font-size: 0.95rem;
+    }
+    .title-success {
+        font-size: 1.9rem;
+    }
+    .detail-item {
+        font-size: 0.95rem;
+    }
+}

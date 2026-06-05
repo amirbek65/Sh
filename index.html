@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Особое Приглашение ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="loader" id="loader">
+        <div class="heart-loader">
+            <div class="heart-shape"></div>
+        </div>
+    </div>
+
+    <div class="bg-overlay"></div>
+    <div id="particles-container"></div>
+
+    <header class="top-bar">
+        <button class="music-toggle" id="musicToggle" aria-label="Включить музыку">
+            <span class="icon">🎵</span>
+            <audio id="bgMusic" loop src="https://assets.mixkit.co/active_storage/sfx/123/123-200.wav"></audio>
+        </button>
+
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+            <button class="lang-btn active" data-lang="ru">🇷🇺 RU</button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <main class="main-container">
+
+            <section class="card glass" id="questionSection">
+                <div class="heart-icon-wrapper">❤️</div>
+                <h1 id="questionText" class="title">Пойдёшь со мной на свидание? ❤️</h1>
+
+                <div class="btn-zone" id="btnZone">
+                    <div class="btn-group-stable">
+                        <button class="btn btn-yes" id="yesBtn">Да 💖</button>
+                        <button class="btn btn-no" id="noBtn">Нет 😢</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card glass hidden" id="successSection">
+                <div class="success-icon">✨❤️✨</div>
+                <h2 id="successTitle" class="title-success">Ура, Шахина! 🎉</h2>
+
+                <div class="details-list">
+                    <div class="detail-item">
+                        <span class="icon">📅</span>
+                        <span id="textDate">Дата: 8 число, 19:00</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="icon">📍</span>
+                        <span id="textLoc">Место: Анхор Парк</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="icon">🌹</span>
+                        <span id="textDress">Дресс-код: Будь собой</span>
+                    </div>
+                </div>
+
+                <p id="textWait" class="note">Не могу дождаться нашей встречи.</p>
+
+                <a href="https://t.me/smt132?text=%D0%AF%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%B0!%20%E2%9D%A4%EF%B8%8F" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" id="tgLink">
+                    <span id="tgText">📱 Написать ему, что я согласна</span>
+                </a>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal glass">
+            <p id="modalMessage">Ты уверен(а)? 🥺</p>
+            <button class="btn btn-yes" id="modalCloseBtn">OK</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
